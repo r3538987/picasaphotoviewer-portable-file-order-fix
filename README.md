@@ -4,6 +4,8 @@ A tiny patch that makes **Picasa Photo Viewer browse images by filename ascendin
 
 When an image is opened from a third-party file manager such as Directory Opus, Picasa can fall back to modification-date ordering. This patch sorts those images by name and keeps mixed-case prefixes like `IS…` and `iS…` together. When Picasa finds a matching Explorer view, it follows that view's displayed order.
 
+![sample](res/example.png)
+
 The repository contains version-specific patch files and documentation. You supply the original Picasa executable and a patching tool.
 
 Both supported versions were tested from Directory Opus in fallback mode and with an Explorer view sorted by name descending.
