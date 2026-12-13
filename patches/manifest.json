@@ -1,6 +1,6 @@
 {
-  "patch_version": 1,
-  "purpose": "Filename ascending fallback navigation in Picasa Photo Viewer; retain Explorer-position comparisons",
+  "patch_version": 2,
+  "purpose": "Sort fallback navigation by filename, ignoring ASCII letter case, and retain Explorer view order",
   "executable": "PicasaPhotoViewer.exe",
   "architecture": "x86 (32-bit)",
   "recommended_format": "BPS",
@@ -15,19 +15,14 @@
       },
       "patched": {
         "bytes": 4367936,
-        "sha256": "3f2dc3d0bb35d6d1cf063ac70ad826ca66d9b072d5128811c9135f8d5c21eb79",
-        "crc32": "C128A733"
+        "sha256": "785a56a17be46b7441aa955bc097c7a33ad9494f3ace1a742cbcac389e7f9880",
+        "crc32": "B05C4355"
       },
       "patches": [
         {
-          "file": "PicasaPhotoViewer-3.1.70.73-filename-order.bps",
-          "bytes": 43,
-          "sha256": "cb5c88dc8a967a7991ea1c81a20a29c902b3912b7d375a968313ec8df6cc8c5a"
-        },
-        {
-          "file": "PicasaPhotoViewer-3.1.70.73-filename-order.ips",
-          "bytes": 25,
-          "sha256": "497a80e40af53c5a41b18a19d5efb9b4ee0addbd3f75d6130755573163620ff0"
+          "file": "PicasaPhotoViewer-3.1.70.73-case-insensitive-filename-order.bps",
+          "bytes": 174,
+          "sha256": "7e0a0433f4f003d7824956e63caeeac6be61d90e675971d54073a0057a3483a2"
         }
       ],
       "changes": [
@@ -37,17 +32,48 @@
           "patched": "eb159090"
         },
         {
-          "file_offset": "0x00050be7",
+          "file_offset": "0x00050BE7",
           "original": "8d5f08",
           "patched": "eb1690"
+        },
+        {
+          "file_offset": "0x00050555",
+          "original": "8a188acb3a1e752584c974148a58018acb3a5e01751783c00283c60284c975e08b5c241833c085c00f9fc0eb618b5c24181bc083d8ff85c00f9fc0eb51",
+          "patched": "8a188a0e80fb41720880fb5a770380c32080f941720880f95a770380c12040463ad9750484db75d80f97c08b5c2418eb5d33c0ebf69090909090909090"
+        },
+        {
+          "file_offset": "0x000505B6",
+          "original": "75bd",
+          "patched": "75ce"
+        },
+        {
+          "file_offset": "0x000505BA",
+          "original": "74b9",
+          "patched": "74ca"
+        },
+        {
+          "file_offset": "0x00050C30",
+          "original": "8a108a1e8aca3ad3752784c974168a50018a5e018aca3ad3751783c00283c60284c975dc33c05f85c05e0f9fc05bc204001bc083d8ff5f85c05e0f9fc05bc20400",
+          "patched": "8a188a0e80fb41720880fb5a770380c32080f941720880f95a770380c12040463ad9750484db75d80f97c05f5e5bc2040033c0ebf6909090909090909090909090"
+        },
+        {
+          "file_offset": "0x00050C95",
+          "original": "75bd",
+          "patched": "75ca"
+        },
+        {
+          "file_offset": "0x00050C99",
+          "original": "74b9",
+          "patched": "74c6"
         }
       ],
       "validation": {
-        "patch_roundtrip": "Both formats reproduce the tested EXE byte for byte",
-        "direct_launch_navigation": "Passed controlled filename-order smoke test",
-        "directory_opus_launch": "User confirmed the 3.1 fix works",
-        "explorer_order_preservation": "Pending"
-      }
+        "patch_roundtrip": "Flips reproduced the tested executable byte for byte",
+        "already_patched_source": "Rejected by BPS source checksum",
+        "directory_opus_launch": "Forward and backward fallback navigation passed for mixed-case samples and edge cases",
+        "explorer_order_preservation": "Name descending order passed with matching Explorer view during Opus launch"
+      },
+      "changed_bytes": 123
     },
     {
       "file_version": "3.9.141.259",
@@ -58,35 +84,45 @@
       },
       "patched": {
         "bytes": 4806984,
-        "sha256": "c347b941954587d2dd31d50500e8617a3b2f6cfbb1428488f5a63fc2ae3bb04f",
-        "crc32": "55A4B0F2"
+        "sha256": "fd8e30f9b83ce48fd5c5b329b795c784f3b81f2a9aa1edf58d4dc90988f8c669",
+        "crc32": "6E032E5C"
       },
       "patches": [
         {
-          "file": "PicasaPhotoViewer-3.9.141.259-filename-order.bps",
-          "bytes": 36,
-          "sha256": "d143ffe3dbb6b8349f5d53335e1a7a477067d86d2253bf8886a8120f8a89f850"
-        },
-        {
-          "file": "PicasaPhotoViewer-3.9.141.259-filename-order.ips",
-          "bytes": 16,
-          "sha256": "c6a78aafdb463dc943f0a412db1de934cbf137a5fa55028617f84bfb26a68e05"
+          "file": "PicasaPhotoViewer-3.9.141.259-case-insensitive-filename-order.bps",
+          "bytes": 93,
+          "sha256": "869e2c8c2662f2faaba3bb031d57641c876636e518ae906b9b5a95afc459a975"
         }
       ],
       "changes": [
         {
-          "file_offset": "0x000400bf",
+          "file_offset": "0x000400BF",
           "original": "dd4208",
           "patched": "eb1790"
+        },
+        {
+          "file_offset": "0x00040100",
+          "original": "8a103a11751f84d274128a50013a5101751383c00283c10284d275e433c085c00f9fc05ec31bc083d8ff85c00f9fc05ec3",
+          "patched": "8a108a3180fa41720880fa5a770380c22080fe41720880fe5a770380c62040413ad6750484d275d80f97c05ec333c0ebfa"
+        },
+        {
+          "file_offset": "0x0004014F",
+          "original": "75cb",
+          "patched": "75dc"
+        },
+        {
+          "file_offset": "0x00040153",
+          "original": "74c7",
+          "patched": "74d8"
         }
       ],
       "validation": {
-        "patch_roundtrip": "Both formats reproduce the tested EXE byte for byte",
-        "bps_rejection": "Rejected the 3.1 executable and already-patched 3.9 executable",
-        "direct_launch_navigation": "Passed controlled filename-order smoke test",
-        "directory_opus_launch": "User confirmed the 3.9 fix works",
-        "explorer_order_preservation": "Not separately confirmed"
-      }
+        "patch_roundtrip": "Flips reproduced the tested executable byte for byte",
+        "already_patched_source": "Rejected by BPS source checksum",
+        "directory_opus_launch": "Forward and backward fallback navigation passed for mixed-case samples and edge cases",
+        "explorer_order_preservation": "Name descending order passed with matching Explorer view during Opus launch"
+      },
+      "changed_bytes": 51
     }
   ]
 }
